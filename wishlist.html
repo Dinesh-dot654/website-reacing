@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Wishlist</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Arial;background:#111;color:white;}
+.navbar{background:black;padding:15px;}
+.navbar a{color:white;text-decoration:none;font-weight:bold;}
+.container{width:95%;margin:20px auto;}
+.item{background:black;border:2px solid hotpink;border-radius:10px;padding:15px;margin-bottom:15px;}
+button{width:100%;padding:12px;margin-top:8px;font-weight:bold;border:none;cursor:pointer;}
+.cart{background:#ffcc00;}
+.remove{background:red;color:white;}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+<a href="index.html">⬅ Home</a>
+</div>
+
+<div class="container" id="wish"></div>
+
+<script>
+let w=JSON.parse(localStorage.getItem("wishlist"))||[];
+let box=document.getElementById("wish");
+
+if(w.length==0){
+ box.innerHTML="<p>Your wishlist is empty ❤️</p>";
+}else{
+ w.forEach((i,idx)=>{
+  box.innerHTML+=`
+  <div class="item">
+   ${i.product} - ₹${i.price}
+   <button class="cart" onclick="add(${idx})">Add to Cart</button>
+   <button class="remove" onclick="del(${idx})">Remove</button>
+  </div>`;
+ });
+}
+
+function add(i){
+ let c=JSON.parse(localStorage.getItem("cart"))||[];
+ c.push(w[i]);
+ localStorage.setItem("cart",JSON.stringify(c));
+ alert("Added to cart 🛒");
+}
+
+function del(i){
+ w.splice(i,1);
+ localStorage.setItem("wishlist",JSON.stringify(w));
+ location.reload();
+}
+</script>
+</body>
+</html>

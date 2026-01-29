@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Us</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+  background:#111;
+  color:white;
+  font-family:Arial;
+  padding:20px;
+}
+
+/* CONTACT INFO */
+.contact-info{
+  max-width:500px;
+  margin:20px auto;
+  background:#000;
+  border:2px solid gold;
+  border-radius:10px;
+  padding:18px;
+  text-align:center;
+}
+
+.contact-info h4{
+  color:gold;
+  margin-bottom:10px;
+}
+
+.contact-info span{
+  color:#00ffcc;
+  font-weight:bold;
+}
+
+/* FORM */
+form{
+  max-width:500px;
+  margin:30px auto;
+  background:#222;
+  padding:20px;
+  border-radius:10px;
+  position:relative;
+}
+
+input, textarea{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:6px;
+  border:none;
+  outline:none;
+  background:#111;
+  color:white;
+}
+
+button{
+  padding:12px;
+  width:100%;
+  background:orange;
+  color:black;
+  font-weight:bold;
+  border:none;
+  cursor:pointer;
+  border-radius:6px;
+}
+
+/* Notification */
+.notification{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:green;
+  color:white;
+  padding:12px 20px;
+  border-radius:8px;
+  opacity:0;
+  transition:0.5s;
+  z-index:2000;
+}
+
+/* 🚀 ROCKET (starts near button) */
+.rocket{
+  font-size:32px;
+  position:fixed;
+  opacity:0;
+  z-index:1500;
+  transition: transform 1.3s ease-out, opacity 0.3s;
+}
+
+/* Fly + spin to top-right */
+.launch-rocket{
+  transform: translate(45vw, -85vh) rotate(720deg) scale(0.6);
+  opacity:1;
+}
+
+/* Smoke */
+.smoke{
+  position:fixed;
+  width:10px;
+  height:10px;
+  background:rgba(200,200,200,0.7);
+  border-radius:50%;
+  animation:puff 1s linear forwards;
+  z-index:1000;
+}
+
+@keyframes puff{
+  0%{transform:translate(0,0) scale(0.5);opacity:0.7;}
+  100%{transform:translate(-20px,-50px) scale(1.5);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h2 style="text-align:center;">Contact Us</h2>
+
+<div class="contact-info">
+  <h4>Dinesh Racing Kits</h4>
+  <p>📞 Phone: <span>9025482585</span></p>
+  <p>📧 Email: <span>dineshadaikkappan85@gmail.com</span></p>
+</div>
+
+<form id="contactForm">
+  <input type="text" placeholder="Your Name" id="name" required>
+  <input type="email" placeholder="Email" id="email" required>
+  <input type="tel" placeholder="Phone" id="phone" required>
+  <textarea placeholder="Your Message" id="message" rows="5" required></textarea>
+  <button type="submit" id="sendBtn">Send Message</button>
+</form>
+
+<!-- 🚀 Rocket -->
+<div class="rocket" id="rocket">🚀</div>
+
+<div id="notify" class="notification">
+  Message Sent! We will contact you soon.
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let rocket = document.getElementById("rocket");
+  let btn = document.getElementById("sendBtn");
+
+  // 🔥 set rocket start position = button center
+  let rect = btn.getBoundingClientRect();
+  rocket.style.left = (rect.left + rect.width/2) + "px";
+  rocket.style.top  = (rect.top - 10) + "px";
+
+  rocket.classList.remove("launch-rocket");
+  rocket.style.opacity = 0;
+
+  // launch
+  setTimeout(()=>{
+    rocket.style.opacity = 1;
+    rocket.classList.add("launch-rocket");
+  },50);
+
+  // smoke from button
+  for(let i=0;i<6;i++){
+    setTimeout(()=>{
+      let puff = document.createElement("div");
+      puff.className="smoke";
+      puff.style.left = (rect.left + rect.width/2 + Math.random()*20) + "px";
+      puff.style.top = rect.top + "px";
+      document.body.appendChild(puff);
+      setTimeout(()=>puff.remove(),1000);
+    }, i*150);
+  }
+
+  // hide rocket + show notification
+  setTimeout(()=>{
+    rocket.style.opacity = 0;
+    let notify = document.getElementById("notify");
+    notify.style.opacity = 1;
+
+    setTimeout(()=>notify.style.opacity = 0,3000);
+  },1200);
+
+  // save message (same logic)
+  let messages = JSON.parse(localStorage.getItem("messages")) || [];
+  messages.push({
+    name:name.value,
+    email:email.value,
+    phone:phone.value,
+    message:message.value
+  });
+  localStorage.setItem("messages",JSON.stringify(messages));
+
+  document.getElementById("contactForm").reset();
+});
+</script>
+
+</body>
+</html>

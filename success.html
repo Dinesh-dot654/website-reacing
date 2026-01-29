@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Order Successful</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body{
+      margin:0;
+      background:#111;
+      color:white;
+      font-family:Arial;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      flex-direction:column;
+      text-align:center;
+    }
+
+    .checkmark{
+      width:90px;
+      height:90px;
+      border-radius:50%;
+      border:5px solid #00ff66;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:48px;
+      color:#00ff66;
+      animation:pop 0.6s ease;
+    }
+
+    .success-text{
+      margin-top:20px;
+      font-size:24px;
+      color:#00ff66;
+    }
+
+    .order-id{
+      margin-top:10px;
+      font-size:16px;
+      color:#ccc;
+    }
+
+    .sub-text{
+      margin-top:6px;
+      font-size:14px;
+      color:#aaa;
+    }
+
+    @keyframes pop{
+      0%{transform:scale(0);}
+      80%{transform:scale(1.2);}
+      100%{transform:scale(1);}
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="checkmark">✓</div>
+  <div class="success-text">Order Successful</div>
+
+  <div class="order-id">
+    Order ID: <span id="oid"></span>
+  </div>
+
+  <div class="sub-text">Thank you for shopping with us</div>
+
+  <!-- 🔊 SUCCESS SOUND -->
+  <audio autoplay>
+    <source src="success.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Show saved order ID
+    document.getElementById("oid").innerText =
+      localStorage.getItem("orderId");
+
+    // Auto redirect to home
+    setTimeout(()=>{
+      window.location.href="index.html";
+    },4000);
+  </script>
+
+</body>
+</html>

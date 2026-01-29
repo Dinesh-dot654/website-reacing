@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Arial;background:#111;color:white;}
+.navbar{background:black;padding:15px;display:flex;justify-content:space-between;}
+.navbar a{color:white;text-decoration:none;font-weight:bold;}
+.container{width:95%;margin:20px auto;}
+.item{background:#000;border:2px solid #ffcc00;border-radius:10px;padding:15px;margin-bottom:15px;}
+.total{font-size:20px;font-weight:bold;text-align:center;margin:20px;}
+button{width:100%;padding:14px;font-size:16px;font-weight:bold;border:none;background:#00ffcc;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+<a href="index.html">⬅ Home</a>
+<a href="checkout.html">Checkout</a>
+</div>
+
+<div class="container" id="cartItems"></div>
+<div class="total" id="total"></div>
+
+<button onclick="goCheckout()">Proceed to Checkout</button>
+
+<script>
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+let box=document.getElementById("cartItems");
+let total=0;
+
+if(cart.length==0){
+ box.innerHTML="<p>Your cart is empty 😢</p>";
+}else{
+ cart.forEach(i=>{
+  box.innerHTML+=`<div class="item">${i.product} - ₹${i.price}</div>`;
+  total+=i.price;
+ });
+}
+document.getElementById("total").innerText="Total: ₹"+total;
+
+function goCheckout(){
+ localStorage.setItem("total",total);
+ window.location.href="checkout.html";
+}
+</script>
+</body>
+</html>

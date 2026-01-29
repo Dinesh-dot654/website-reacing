@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bike Racing Kits</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#111;
+  color:white;
+  animation:fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* NAVBAR */
+.navbar{
+  background:black !important;
+  padding:15px 20px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.8);
+}
+.navbar-brand{
+  color:orange !important;
+  font-size:22px;
+  font-weight:bold;
+}
+.nav-link{
+  color:white !important;
+  font-weight:bold;
+  margin-left:15px;
+  transition:color 0.3s ease;
+}
+.nav-link:hover{
+  color:orange !important;
+}
+
+/* SEARCH */
+.searchbar{
+  text-align:center;
+  padding:15px;
+}
+.searchbar input{
+  width:90%;
+  padding:14px;
+  font-size:16px;
+  border-radius:6px;
+  border:none;
+  outline:none;
+  box-shadow:0 0 10px rgba(255,165,0,0.15);
+}
+
+/* PRODUCTS GRID */
+.products{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+  width:90%;
+  margin:20px auto;
+}
+
+/* PRODUCT CARD */
+.product{
+  background:black;
+  border:2px solid orange;
+  border-radius:12px;
+  padding:15px;
+  text-align:center;
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 25px rgba(255,165,0,0.35);
+}
+
+.product img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:8px;
+  transition:transform 0.4s ease;
+}
+
+.product:hover img{
+  transform:scale(1.06);
+}
+
+/* BUTTONS */
+button{
+  width:100%;
+  padding:14px;
+  margin-top:8px;
+  font-size:16px;
+  font-weight:bold;
+  border:none;
+  cursor:pointer;
+  border-radius:6px;
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover{
+  transform:scale(1.03);
+}
+
+.cart{
+  background:orange;
+}
+.buy{
+  background:#00ffcc;
+}
+.wish{
+  background:hotpink;
+  color:white;
+}
+
+/* CART BADGE */
+.cart-badge{
+  background:red;
+  color:white;
+  border-radius:50%;
+  padding:4px 8px;
+  font-size:12px;
+  margin-left:6px;
+}
+
+/* HEART ANIMATION */
+.heart-fly{
+  position:fixed;
+  font-size:24px;
+  animation:fly 1s ease-out forwards;
+  pointer-events:none;
+}
+
+@keyframes fly{
+  0%{transform:scale(1);opacity:1;}
+  100%{transform:translateY(-120px) scale(0.2);opacity:0;}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .products{
+    grid-template-columns:1fr;
+    width:95%;
+  }
+  .nav-link{
+    margin-left:0;
+    padding:10px 0;
+    text-align:center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-md navbar-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Bike Racing Kits</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bikeNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="bikeNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="wishlist.html">Wishlist ❤️</a></li>
+        <li class="nav-item">
+          <a class="nav-link" href="cart.html" id="cartIcon">
+            Cart 🛒 <span id="cartCount" class="cart-badge">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="searchbar">
+  <input id="searchInput" placeholder="Search bike kits..." onkeyup="searchProducts()">
+</div>
+
+<div class="products">
+
+<div class="product">
+<img src="bike race helmet.png" class="product-img">
+<h3 class="product-name">Bike Helmet</h3>
+<p>₹15,000</p>
+<button class="cart" onclick="addToCart(this,'Bike Helmet',15000)">Add to Cart</button>
+<button class="buy" onclick="buyNow('Bike Helmet',15000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist(event,'Bike Helmet',15000)">❤️ Wishlist</button>
+</div>
+
+<div class="product">
+<img src="bike race jacket.png" class="product-img">
+<h3 class="product-name">Bike Jacket</h3>
+<p>₹12,000</p>
+<button class="cart" onclick="addToCart(this,'Bike Jacket',12000)">Add to Cart</button>
+<button class="buy" onclick="buyNow('Bike Jacket',12000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist(event,'Bike Jacket',12000)">❤️ Wishlist</button>
+</div>
+
+<div class="product">
+<img src="bike race gloves.png" class="product-img">
+<h3 class="product-name">Bike Gloves</h3>
+<p>₹4,000</p>
+<button class="cart" onclick="addToCart(this,'Bike Gloves',4000)">Add to Cart</button>
+<button class="buy" onclick="buyNow('Bike Gloves',4000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist(event,'Bike Gloves',4000)">❤️ Wishlist</button>
+</div>
+
+<div class="product">
+<img src="racing shoes bike.png" class="product-img">
+<h3 class="product-name">Bike Shoes</h3>
+<p>₹9,000</p>
+<button class="cart" onclick="addToCart(this,'Bike Shoes',9000)">Add to Cart</button>
+<button class="buy" onclick="buyNow('Bike Shoes',9000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist(event,'Bike Shoes',9000)">❤️ Wishlist</button>
+</div>
+
+<div class="product">
+<img src="bike race knee guard.png" class="product-img">
+<h3 class="product-name">Knee Guard</h3>
+<p>₹3,500</p>
+<button class="cart" onclick="addToCart(this,'Knee Guard',3500)">Add to Cart</button>
+<button class="buy" onclick="buyNow('Knee Guard',3500)">Buy Now</button>
+<button class="wish" onclick="addToWishlist(event,'Knee Guard',3500)">❤️ Wishlist</button>
+</div>
+
+<div class="product">
+<img src="bike race exaust.png" class="product-img">
+<h3 class="product-name">Bike Exhaust</h3>
+<p>₹22,000</p>
+<button class="cart" onclick="addToCart(this,'Bike Exhaust',22000)">Add to Cart</button>
+<button class="buy" onclick="buyNow('Bike Exhaust',22000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist(event,'Bike Exhaust',22000)">❤️ Wishlist</button>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+updateCartCount();
+
+function updateCartCount(){
+ let c=JSON.parse(localStorage.getItem("cart"))||[];
+ document.getElementById("cartCount").innerText=c.length;
+}
+
+function searchProducts(){
+ let input=document.getElementById("searchInput").value.toLowerCase();
+ document.querySelectorAll(".product").forEach(p=>{
+   let name=p.querySelector(".product-name").innerText.toLowerCase();
+   p.style.display=name.includes(input)?"block":"none";
+ });
+}
+
+function addToCart(btn,p,pr){
+ let cart=JSON.parse(localStorage.getItem("cart"))||[];
+ cart.push({product:p,price:pr});
+ localStorage.setItem("cart",JSON.stringify(cart));
+ updateCartCount();
+
+ const card = btn.closest(".product");
+ const img = card.querySelector(".product-img");
+ const cartIcon = document.getElementById("cartIcon");
+
+ const imgClone = img.cloneNode(true);
+
+ const imgRect = img.getBoundingClientRect();
+ const cartRect = cartIcon.getBoundingClientRect();
+
+ imgClone.style.position="fixed";
+ imgClone.style.left=imgRect.left+"px";
+ imgClone.style.top=imgRect.top+"px";
+ imgClone.style.width=imgRect.width+"px";
+ imgClone.style.transition="all 0.8s ease";
+ imgClone.style.zIndex="1000";
+
+ document.body.appendChild(imgClone);
+
+ setTimeout(()=>{
+   imgClone.style.left=cartRect.left+"px";
+   imgClone.style.top=cartRect.top+"px";
+   imgClone.style.width="20px";
+   imgClone.style.opacity="0.2";
+ },10);
+
+ setTimeout(()=>{imgClone.remove();},800);
+}
+
+function addToWishlist(e,p,pr){
+ let w=JSON.parse(localStorage.getItem("wishlist"))||[];
+ w.push({product:p,price:pr});
+ localStorage.setItem("wishlist",JSON.stringify(w));
+
+ let heart=document.createElement("div");
+ heart.className="heart-fly";
+ heart.innerText="❤️";
+ heart.style.left=e.clientX+"px";
+ heart.style.top=e.clientY+"px";
+ document.body.appendChild(heart);
+
+ setTimeout(()=>heart.remove(),1000);
+}
+
+function buyNow(p,pr){
+ localStorage.setItem("product",p);
+ localStorage.setItem("price",pr);
+ window.location.href="checkout.html";
+}
+</script>
+
+</body>
+</html>
